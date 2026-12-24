@@ -43,10 +43,13 @@ class App:
         if not self.c["key"]: r.after(500, lambda: (self.invoke(), self.settings()))
 
     def bind_key(self):
-        keyboard.unhook_all_hotkeys()
-        for hk in (self.c["hotkey"], "ctrl+alt+space"):
-            try: keyboard.add_hotkey(hk, lambda: self.root.after(0, self.invoke), suppress=hk != "ctrl+alt+space")
-            except Exception: pass
+        try:
+            keyboard.unhook_all_hotkeys()
+        except AttributeError:
+            pass
+        hk = self.c.get("hotkey", "ctrl+alt+space")
+        try: keyboard.add_hotkey(hk, lambda: self.root.after(0, self.invoke), suppress=hk != "ctrl+alt+space")
+        except Exception: pass
 
     def animate(self):
         if self.visible:
