@@ -123,38 +123,38 @@ class App:
         for i in items: lb.insert("end", i)
         lb.bind("<Double-Button-1>", lambda e: (self.entry.insert(0, items[lb.curselection()[0]]), w.destroy(), self.entry.focus_set()))
     
-        def settings(self):
-            w = tk.Toplevel(self.root); w.title("Настройки"); w.attributes("-topmost", True); es = {}
-            menu = tk.Menu(w, tearoff=0)
-            for lbl, ev in [("Вставить", "<<Paste>>"), ("Копировать", "<<Copy>>"), ("Вырезать", "<<Cut>>"), ("Выделить всё", "<<SelectAll>>")]:
-                menu.add_command(label=lbl, command=lambda e=ev: w.focus_get().event_generate(e))
-
-        def bind_io(widget):
-            def on_key(e):
-                if e.state & 4:
-                    if e.keycode == 86: widget.event_generate("<<Paste>>"); return "break"
-                    if e.keycode == 67: widget.event_generate("<<Copy>>"); return "break"
-                    if e.keycode == 88: widget.event_generate("<<Cut>>"); return "break"
-                    if e.keycode == 65: widget.event_generate("<<SelectAll>>"); return "break"
-            widget.bind("<KeyPress>", on_key)
-            widget.bind("<Button-3>", lambda e: (widget.focus_set(), menu.tk_popup(e.x_root, e.y_root)))
-
-        for k, t in (("url", "Адрес API"), ("model", "Модель"), ("key", "API-ключ"), ("hotkey", "Горячая клавиша (Copilot: windows+shift+f23)")):
-            tk.Label(w, text=t).pack(anchor="w", padx=8)
-            es[k] = tk.Entry(w, width=60)
-            es[k].insert(0, self.c[k]); es[k].pack(padx=8, pady=2)
-            bind_io(es[k])
-
-        def ok():
-            self.c.update({k: e.get().strip() for k, e in es.items()}); self.save(); self.bind_key(); w.destroy()
-        tk.Button(w, text="Сохранить", command=ok).pack(pady=6); tk.Button(w, text="Выйти из программы", command=lambda: os._exit(0)).pack(pady=(0, 8))
-
-
-    def media(self, vk): ctypes.windll.user32.keybd_event(vk, 0, 0, 0); ctypes.windll.user32.keybd_event(vk, 0, 2, 0)
-    def wheel(self, e): self.media(0xAF if e.delta > 0 else 0xAE)
-    def tap(self, e):
-        self.taps += 1; self.root.after(350, self.fire) if self.taps == 1 else None
-    def fire(self): self.media({1: 0xB3, 2: 0xB0}.get(self.taps, 0xB1)); self.taps = 0
+               def settings(self):
+                   w = tk.Toplevel(self.root); w.title("Настройки"); w.attributes("-topmost", True); es = {}
+                   menu = tk.Menu(w, tearoff=0)
+                   for lbl, ev in [("Вставить", "<<Paste>>"), ("Копировать", "<<Copy>>"), ("Вырезать", "<<Cut>>"), ("Выделить всё", "<<SelectAll>>")]:
+                       menu.add_command(label=lbl, command=lambda e=ev: w.focus_get().event_generate(e))
+       
+               def bind_io(widget):
+                   def on_key(e):
+                       if e.state & 4:
+                           if e.keycode == 86: widget.event_generate("<<Paste>>"); return "break"
+                           if e.keycode == 67: widget.event_generate("<<Copy>>"); return "break"
+                           if e.keycode == 88: widget.event_generate("<<Cut>>"); return "break"
+                           if e.keycode == 65: widget.event_generate("<<SelectAll>>"); return "break"
+                   widget.bind("<KeyPress>", on_key)
+                   widget.bind("<Button-3>", lambda e: (widget.focus_set(), menu.tk_popup(e.x_root, e.y_root)))
+       
+               for k, t in (("url", "Адрес API"), ("model", "Модель"), ("key", "API-ключ"), ("hotkey", "Горячая клавиша (Copilot: windows+shift+f23)")):
+                   tk.Label(w, text=t).pack(anchor="w", padx=8)
+                   es[k] = tk.Entry(w, width=60)
+                   es[k].insert(0, self.c[k]); es[k].pack(padx=8, pady=2)
+                   bind_io(es[k])
+       
+               def ok():
+                   self.c.update({k: e.get().strip() for k, e in es.items()}); self.save(); self.bind_key(); w.destroy()
+               tk.Button(w, text="Сохранить", command=ok).pack(pady=6); tk.Button(w, text="Выйти из программы", command=lambda: os._exit(0)).pack(pady=(0, 8))
+       
+       
+           def media(self, vk): ctypes.windll.user32.keybd_event(vk, 0, 0, 0); ctypes.windll.user32.keybd_event(vk, 0, 2, 0)
+           def wheel(self, e): self.media(0xAF if e.delta > 0 else 0xAE)
+           def tap(self, e):
+               self.taps += 1; self.root.after(350, self.fire) if self.taps == 1 else None
+           def fire(self): self.media({1: 0xB3, 2: 0xB0}.get(self.taps, 0xB1)); self.taps = 0
 
 if __name__ == "__main__":
     App().root.mainloop()
