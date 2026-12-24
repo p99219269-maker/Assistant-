@@ -124,10 +124,10 @@ class App:
         lb.bind("<Double-Button-1>", lambda e: (self.entry.insert(0, items[lb.curselection()[0]]), w.destroy(), self.entry.focus_set()))
     
         def settings(self):
-        w = tk.Toplevel(self.root); w.title("Настройки"); w.attributes("-topmost", True); es = {}
-        menu = tk.Menu(w, tearoff=0)
-        for lbl, ev in [("Вставить", "<<Paste>>"), ("Копировать", "<<Copy>>"), ("Вырезать", "<<Cut>>"), ("Выделить всё", "<<SelectAll>>")]:
-            menu.add_command(label=lbl, command=lambda e=ev: w.focus_get().event_generate(e))
+            w = tk.Toplevel(self.root); w.title("Настройки"); w.attributes("-topmost", True); es = {}
+            menu = tk.Menu(w, tearoff=0)
+            for lbl, ev in [("Вставить", "<<Paste>>"), ("Копировать", "<<Copy>>"), ("Вырезать", "<<Cut>>"), ("Выделить всё", "<<SelectAll>>")]:
+                menu.add_command(label=lbl, command=lambda e=ev: w.focus_get().event_generate(e))
 
         def bind_io(widget):
             def on_key(e):
