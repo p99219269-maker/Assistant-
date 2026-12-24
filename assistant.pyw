@@ -122,8 +122,8 @@ class App:
         items = [m["content"] for m in self.c["asked"]][::-1]
         for i in items: lb.insert("end", i)
         lb.bind("<Double-Button-1>", lambda e: (self.entry.insert(0, items[lb.curselection()[0]]), w.destroy(), self.entry.focus_set()))
-
-       def settings(self):
+    
+        def settings(self):
         w = tk.Toplevel(self.root); w.title("Настройки"); w.attributes("-topmost", True); es = {}
         menu = tk.Menu(w, tearoff=0)
         for lbl, ev in [("Вставить", "<<Paste>>"), ("Копировать", "<<Copy>>"), ("Вырезать", "<<Cut>>"), ("Выделить всё", "<<SelectAll>>")]:
