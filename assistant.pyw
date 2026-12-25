@@ -78,9 +78,12 @@ class App:
         self.root.geometry(f"{w}x{h}+{max(0, x + int(c['dx']))}+{max(0, y + int(c['dy']))}")
 
     def bind_key(self):
-        keyboard.unhook_all_hotkeys()
+        for h in getattr(self, "hks", []):
+            try: keyboard.remove_hotkey(h)
+            except Exception: pass
+        self.hks = []
         for hk in (self.c["hotkey"], "ctrl+alt+space"):
-            try: keyboard.add_hotkey(hk, lambda: self.root.after(0, self.invoke), suppress=hk != "ctrl+alt+space")
+            try: self.hks.append(keyboard.add_hotkey(hk, lambda: self.root.after(0, self.invoke), suppress=hk != "ctrl+alt+space"))
             except Exception: pass
 
     def animate(self):
